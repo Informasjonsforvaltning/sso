@@ -54,8 +54,12 @@ var response = SimpleHttp.doGet(url, keycloakSession)
     .connectTimeoutMillis(timeout)
     .header("X-API-KEY", System.getenv().get("USER_API_KEY"))
     .asResponse();
-if (response.getStatus() === 200) {
-    exports = response.asString();
-} else {
-    throw new Error('User-api authorities status: ' + response.getStatus());
+try {
+    if (response.getStatus() === 200) {
+        exports = response.asString();
+    } else {
+        throw new Error('User-api authorities status: ' + response.getStatus());
+    }
+} finally {
+    response.close();
 }
