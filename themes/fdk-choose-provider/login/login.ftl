@@ -49,6 +49,20 @@
                         </a>
                     </div>
                 </div>
+                <#-- Chosen by alias, so the card is shown only while the provider is visible on the login page. -->
+                <#list social.providers as p>
+                    <#if p.alias == "ansattporten">
+                        <div class="col-xs-12 col-sm-6 pd-r">
+                            <div class="fdk-card h-100 mb-5">
+                                <p>For deg som vil velge hvilken virksomhet du representerer når du logger inn.</p>
+                                <a href="${p.loginUrl}"
+                                   class="choose_idp_button">
+                                    <span>Logg inn via Ansattporten</span>
+                                </a>
+                            </div>
+                        </div>
+                    </#if>
+                </#list>
             </div>
             <div class="row">
                 <div class="col-xs-12">

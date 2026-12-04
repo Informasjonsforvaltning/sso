@@ -58,6 +58,8 @@ Everything under `modules/` is packaged into `/opt/keycloak/providers/` in the i
     - The provider id of an identity provider cannot be changed. To move an existing provider over,
       delete it and create it again with the same alias, mappers and settings. Deleting it removes
       the users' links to it, so they go through the first login flow again.
+    - The `fdk-choose-provider` login theme shows an Ansattporten card for the identity provider
+      with alias `ansattporten`, but only while "Hide on login page" is off.
   - `no.fdk.keycloak.rar.AnsattportenAuthorizationDetailsProcessor`: lets `authorization_details`
     entries of type `ansattporten:altinn:resource` through Keycloak's request validation so the
     Ansattporten identity provider can forward a value sent by the client (add
