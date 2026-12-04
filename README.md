@@ -45,11 +45,25 @@ Everything under `modules/` is packaged into `/opt/keycloak/providers/` in the i
 - `rest-user-mapper` (Java)
   - `no.fdk.keycloak.restuser.RestUserAttributeMapper`: identity provider mapper that looks a brokered
     user up in a REST endpoint (user-api) and imports the returned fields.
+  - `no.fdk.keycloak.ansattporten.AnsattportenIdentityProvider`: OpenID Connect identity provider that
+    sends a fixed `authorization_details` to Ansattporten on every login, so users are offered
+    representation although our clients send none. Shown in the admin console as
+    "Ansattporten (OpenID Connect)" (provider id `ansattporten-oidc`), with the usual OpenID Connect
+    settings plus an "Authorization details" field that takes a JSON array, for example
+    `[{"type":"ansattporten:altinn:resource","resource":"urn:altinn:resource:<id>"}]`. The value is
+    checked when the provider is saved. Importing the discovery document does not touch it.
+    - If `authorization_details` is listed in "Forwarded query parameters" and the client sends one,
+      the client's value is sent instead of the fixed one.
+    - All mappers available to a plain OpenID Connect provider are available to this one too.
+    - The provider id of an identity provider cannot be changed. To move an existing provider over,
+      delete it and create it again with the same alias, mappers and settings. Deleting it removes
+      the users' links to it, so they go through the first login flow again.
   - `no.fdk.keycloak.rar.AnsattportenAuthorizationDetailsProcessor`: lets `authorization_details`
     entries of type `ansattporten:altinn:resource` through Keycloak's request validation so the
-    Ansattporten identity provider can forward them (add `authorization_details` to the provider's
-    "Forwarded query parameters"). Keycloak grants nothing itself; the chosen organisation comes back
-    in the brokered id_token. Accepted Altinn resources come from `ANSATTPORTEN_ALTINN_RESOURCES`
+    Ansattporten identity provider can forward a value sent by the client (add
+    `authorization_details` to the provider's "Forwarded query parameters"). Not needed for the fixed
+    value above. Keycloak grants nothing itself; the chosen organisation comes back in the brokered
+    id_token. Accepted Altinn resources come from `ANSATTPORTEN_ALTINN_RESOURCES`
     (comma separated ids, default: the three `datanorge-*` access resources). `actions` must be a
     JSON array, not the comma separated string in Ansattporten's docs. The type is advertised as
     `authorization_details_types_supported` in every realm's discovery document.
