@@ -3,8 +3,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml" class="${properties.kcHtmlClass!}" lang="nb-NO">
 
 <head>
-    <#assign p = social.providers[1]>
-    <meta http-equiv="refresh" content="0; url='${p.loginUrl}'" />
+    <#-- social is not set on pages such as error.ftl rendered by KeycloakErrorHandler -->
+    <#if social?? && social.providers?? && (social.providers?size > 1)>
+        <#assign p = social.providers[1]>
+        <meta http-equiv="refresh" content="0; url='${p.loginUrl}'" />
+    </#if>
 </head>
 
 <body class="${properties.kcBodyClass!}">
